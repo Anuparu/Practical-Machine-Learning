@@ -1,0 +1,50 @@
+---
+title: 'Practical Machine Learning: Weight Lifting Exercise Prediction'
+author: "Anuhya Paruchuri"
+date: "12/25/2026"
+output: html_document
+---
+
+## Introduction
+
+The goal of this project is to predict the manner in which participants perform barbell lifts using data collected from accelerometers on the belt, forearm, arm, and dumbbell. The dataset contains five possible exercise classes, labeled A through E. The objective is to develop a machine learning model that accurately classifies these activities based on the measurements.
+
+## Data Loading and Preparation
+
+The training and testing datasets were downloaded from the course-provided sources and loaded into R. The training dataset contained 19,622 observations and 160 variables, while the testing dataset contained 20 observations.
+
+Data cleaning was performed to remove variables with more than 95% missing values, identification variables, and zero-variance predictors. After cleaning, the training dataset contained 52 predictors and the outcome variable, `classe`. The same columns were removed from the testing dataset to ensure consistency.
+
+## Model Development
+
+The cleaned training data was divided into a training set containing 75% of the observations and a validation set containing 25%. A Random Forest algorithm was selected because it can handle many predictors, capture nonlinear relationships, and generally provides strong classification performance.
+
+The model was trained using 200 trees and evaluated using 3-fold cross-validation. The cross-validation accuracy was approximately 99.02%, indicating strong predictive performance.
+
+## Model Evaluation
+
+The model was evaluated using the separate validation dataset containing 4,904 observations. The resulting accuracy was 99.59%, with an estimated error rate of approximately 0.41%.
+
+The confusion matrix showed that the model correctly classified 4,874 of the 4,904 validation observations. These results suggest that the Random Forest model performs very well when predicting exercise classes.
+
+## Variable Importance
+
+Variable importance was examined to identify the measurements that contributed most to classification. The most important predictors included `roll_belt`, `yaw_belt`, `pitch_forearm`, `magnet_dumbbell_y`, and `magnet_dumbbell_z`.
+
+These results suggest that belt movement, forearm positioning, and dumbbell movement are particularly useful for distinguishing between the five exercise classes.
+
+## Final Predictions
+
+After evaluating the model, a final Random Forest model was trained using all 19,622 observations in the cleaned training dataset. This model was then used to predict the 20 observations in the provided testing dataset.
+
+The predictions were generated for all 20 test cases and are intended for submission to the course prediction quiz.
+
+## Conclusion
+
+The Random Forest model successfully classified the weight lifting exercises with high accuracy. The 99.02% cross-validation accuracy and 99.59% validation accuracy indicate that the model has strong predictive performance and a low expected out-of-sample error.
+
+Overall, this project demonstrates how data cleaning, cross-validation, and Random Forest classification can be used to build an accurate predictive model from wearable sensor measurements.
+
+## References
+
+Velloso, E., Bulling, A., Gellersen, H., Ugulino, W., and Fuks, H. (2013). Qualitative Activity Recognition of Weight Lifting Exercises. *Proceedings of the 4th International Conference in Cooperation with SIGCHI (Augmented Human '13).* 
